@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>산타에게 쓴 편지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<style>
+/* VOICE  다정한 occasion page, 놀로 디자인 시스템(Knollo components) 위에서
+   IDEA   우체통에서 꺼낸 편지 봉투: 눌러서 열면 편지지가 나온다
+   PICTURE 발도장 우표가 붙은 노란 봉투 → 줄 그은 편지지
+   COLOUR happier yellow100 #FFD317 버튼, grayscale100 #1A2638 글자, BG Yellow #FFFAE8 바탕, furry brown #F0863A 포인트
+   TYPE   UI는 Pretendard(디자인 시스템), 편지 본문만 Gaegu 손글씨
+   LAYOUT 모바일 한 열 최대 480px, 편지를 연 뒤 하단 고정 버튼 */
+:root{color-scheme:light;--bg:#FFFAE8;--line:#F1F3F6;--ink:#1A2638;--sub:#5B6472;--mute:#BAC0C9;--yellow:#FFD317;--yellowP:#F0B214;--brown:#F0863A;--red:#D93A2F;--green:#1E8F3E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px)) 24px}
+.opened .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(176,120,0,.35);animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+main{position:relative;z-index:1}
+.lights{display:block;width:100%;height:34px;margin-top:-4px}
+</style>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+
+
+<main class="wrap">
+
+<style>
+.top{display:flex;align-items:center;height:56px}
+.top img{display:block;width:80px;height:24px}
+.head{text-align:center;padding:16px 0 4px}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:var(--red);background:#FFF4F4;border:1px solid #F6C9C4;padding:5px 12px;border-radius:20px}
+h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+</style>
+<header class="top"><img src="data:image/png;base64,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" alt="놀로"></header>
+<svg class="lights" viewBox="0 0 440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q55 28 110 8 Q165 28 220 8 Q275 28 330 8 Q385 28 440 6" fill="none" stroke="#1E8F3E" stroke-width="1.6"/><g id="bulbs"></g></svg>
+<div class="hero">
+<section class="head">
+  <span class="badge">우체통에서 발견한 편지</span>
+  <h1 id="title">세상이가 산타에게 쓴 편지를<br>몰래 가져왔어요</h1>
+</section>
+
+<style>
+.stage{position:relative;margin-top:28px}
+.env{display:block;width:100%;max-width:360px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:900px;transition:transform .5s ease,opacity .5s ease}
+.env:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:12px}
+.env-body{position:relative;aspect-ratio:360/250}
+.env-body svg{position:absolute;inset:0;width:100%;height:100%}
+.flap{position:absolute;left:0;right:0;top:0;height:64%;transform-origin:50% 0;transition:transform .55s cubic-bezier(.3,.7,.2,1);z-index:2}
+.flap svg{width:100%;height:100%;display:block;overflow:visible}
+.env:not(.open) .env-body{animation:nudge 2.6s ease-in-out 1s infinite}
+@keyframes nudge{0%,84%,100%{transform:none}89%{transform:translateY(-6px)}94%{transform:none}}
+.hint{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--sub)}
+.hint span{color:var(--brown)}
+.env.open .flap{transform:rotateX(180deg)}
+.stage.fade .env,.stage.fade .hint{opacity:0;transform:scale(.94);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.stage.done .env{display:none}
+.stage.done .hint{display:none}
+/* 모바일 기준 규격: 375×667(최소)~430×932, 좌우 여백 20, 간격은 8의 배수 */
+.hero{display:flex;flex-direction:column;justify-content:flex-start;min-height:calc(100svh - 90px);padding-top:clamp(16px,7svh,64px)}
+.opened .hero{min-height:0}
+.env{max-width:320px}
+.stage{margin-top:32px}
+@media (max-height:700px){.stage{margin-top:24px}.env{max-width:280px}}
+
+
+
+</style>
+<section class="stage" id="stage">
+  <button type="button" class="env" id="env" aria-controls="letter" aria-expanded="false" aria-label="편지 열기">
+    <div class="env-body">
+      <svg viewBox="0 0 360 250" aria-hidden="true">
+        <ellipse cx="180" cy="244" rx="150" ry="6" fill="rgba(26,38,56,.08)"/>
+        <rect x="0" y="0" width="360" height="236" rx="16" fill="#EDB21A"/>
+        <path d="M0 44 L162 150 Q180 161 198 150 L360 44 L360 220 Q360 236 344 236 L16 236 Q0 236 0 220 Z" fill="#FFD317"/>
+        <path d="M0 236 L146 134 M360 236 L214 134" stroke="#E9AE10" stroke-width="1.5" fill="none"/>
+        <g transform="translate(70 186)" opacity=".85">
+          <circle r="26" fill="none" stroke="#D93A2F" stroke-width="2"/>
+          <circle r="20" fill="none" stroke="#D93A2F" stroke-width="1"/>
+          <text y="-3" text-anchor="middle" font-size="9" font-weight="800" fill="#D93A2F" font-family="Pretendard,sans-serif">산타마을행</text>
+          <text y="10" text-anchor="middle" font-size="8.5" font-weight="700" fill="#D93A2F" font-family="Pretendard,sans-serif">12.25</text>
+          <path d="M30 -8 q8 -5 16 0 t16 0 t16 0 M30 0 q8 -5 16 0 t16 0 t16 0 M30 8 q8 -5 16 0 t16 0 t16 0" fill="none" stroke="#D93A2F" stroke-width="1.4"/>
+        </g>
+        <g transform="translate(290 162)">
+          <rect width="46" height="54" rx="3" fill="#fff" stroke="#F0863A" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <g fill="#F0863A"><ellipse cx="23" cy="33" rx="8.5" ry="7.5"/><circle cx="13" cy="23" r="3.8"/><circle cx="19.5" cy="16" r="3.8"/><circle cx="26.5" cy="16" r="3.8"/><circle cx="33" cy="23" r="3.8"/></g>
+        </g>
+      </svg>
+      <div class="flap"><svg viewBox="0 0 360 160" aria-hidden="true">
+        <path d="M16 4 L344 4 Q360 4 360 20 L360 32 L198 146 Q180 158 162 146 L0 32 L0 20 Q0 4 16 4 Z" fill="rgba(160,110,0,.18)"/>
+        <path d="M16 0 L344 0 Q360 0 360 16 L360 28 L198 140 Q180 152 162 140 L0 28 L0 16 Q0 0 16 0 Z" fill="#FFDD45"/>
+        <circle cx="180" cy="128" r="19" fill="#F0863A"/>
+        <circle cx="180" cy="128" r="14" fill="none" stroke="#FFB27A" stroke-width="1.5"/>
+        <g fill="#fff"><ellipse cx="180" cy="132" rx="4.6" ry="4"/><circle cx="174.5" cy="126.5" r="2"/><circle cx="178" cy="122.5" r="2"/><circle cx="182" cy="122.5" r="2"/><circle cx="185.5" cy="126.5" r="2"/></g>
+      </svg></div>
+    </div>
+  </button>
+  <p class="hint" id="hint">봉투를 눌러 <span>편지를 열어보세요</span></p>
+</section>
+</div>
+
+<style>
+.paper{display:none;position:relative;margin-top:8px;background:#fff;border-radius:16px;box-shadow:0 2px 0 #EFE6CF,0 12px 28px rgba(26,38,56,.08);padding:26px 22px 22px;background-image:repeating-linear-gradient(#fff 0 33px,var(--line) 33px 34px);background-position:0 20px;font-family:Gaegu,"Nanum Pen Script",cursive;font-size:21px;line-height:34px;color:#2B2620}
+.opened .paper{display:block;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.paper p{margin:0}
+.holly{position:absolute;right:12px;top:-18px}
+.to{font-weight:700}
+.gap{height:17px}
+#why{white-space:pre-line}
+.wish-h{font-weight:700}
+.andthen{margin-top:8px!important}
+.wishes{list-style:none;margin:0;padding:0}
+.wishes li{display:flex;gap:6px}
+.wishes li span:first-child{flex:none;font-weight:700;color:var(--brown)}
+.sign{text-align:right;font-weight:700;margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+</style>
+<article class="paper" id="letter" tabindex="-1">
+  <svg class="holly" width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><path d="M30 26 C22 10 8 14 4 6 C10 6 12 2 14 0 C18 8 30 8 30 26Z" fill="#1E8F3E"/><path d="M34 26 C42 10 56 14 60 6 C54 6 52 2 50 0 C46 8 34 8 34 26Z" fill="#2BA14C"/><circle cx="28" cy="30" r="6" fill="#D93A2F"/><circle cx="37" cy="31" r="6" fill="#E5483C"/><circle cx="32" cy="22" r="6" fill="#D93A2F"/><circle cx="30" cy="20" r="1.6" fill="#fff" opacity=".7"/></svg>
+  <p class="to">산타 할아버지께</p>
+  <div class="gap"></div>
+  <p id="hello">안녕하세요, 저는 세상이예요!</p>
+  <p>저는 참 행복한 강아지예요!🐾</p>
+  <p id="why"></p>
+  <div class="gap"></div>
+  <p class="wish-h">그래서 제 소원은요…</p>
+  <ol class="wishes">
+    <li><span>1.</span><span>가족한테 사랑한다고 전해주세요</span></li>
+    <li><span>2.</span><span>“옳지”를 많이 듣게 해주세요</span></li>
+  </ol>
+  <p class="andthen">아, 그리고!</p>
+  <ol class="wishes">
+    <li><span>3.</span><span id="wish3"></span></li>
+  </ol>
+  <div class="gap"></div>
+  <p>착하게 기다릴게요. 꼭 들어주세요!</p>
+  <p class="sign"><span id="sign">세상이 올림</span>
+    <svg width="22" height="22" viewBox="0 0 20 20" fill="#2B2620" aria-hidden="true"><ellipse cx="10" cy="13" rx="4" ry="3.4"/><circle cx="4.5" cy="8.5" r="1.8"/><circle cx="8" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="15.5" cy="8.5" r="1.8"/></svg>
+  </p>
+</article>
+
+<style>
+.gift{display:none;margin-top:20px;background:#fff;border-radius:16px;padding:18px 20px;align-items:center;gap:14px;border:1px solid #F3E3B5}
+.opened .gift{display:flex;animation:rise .55s cubic-bezier(.2,.8,.2,1) .15s both}
+.gift svg{flex:none}
+.gift p{margin:0;font-size:15px;line-height:1.5;color:var(--sub)}
+.gift b{display:block;color:var(--ink);font-size:17px}
+.gift small{display:block;margin-top:4px;font-size:13px;color:#8A919C}
+</style>
+<section class="gift" id="gift">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="15" width="30" height="21" rx="3" fill="#FFD317"/><rect x="3" y="10" width="34" height="8" rx="2" fill="#F0B214"/><rect x="18" y="10" width="4" height="26" fill="#D93A2F"/><path d="M20 10c-3-6-10-6-8-1 1 2 5 1 8 1zm0 0c3-6 10-6 8-1-1 2-5 1-8 1z" fill="#D93A2F"/></svg>
+  <p><span id="giftLead">산타 대신 세상이의 소원을 들어주는 보호자님께</span><b id="giftMain">첫 구매 쿠폰을 드려요</b><small>쿠폰은 첫 구매 시 자동으로 적용돼요.</small></p>
+</section>
+
+</main>
+
+<style>
+.bar{position:fixed;z-index:10;left:0;right:0;bottom:0;background:linear-gradient(rgba(255,250,232,0),var(--bg) 28%);padding:24px max(20px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .45s ease .6s,opacity .3s ease .6s,visibility 0s linear 1.05s}
+.opened .bar{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s ease .6s,opacity .3s ease .6s,visibility 0s linear .6s}
+.cta{display:flex;align-items:center;justify-content:center;max-width:440px;margin:0 auto;height:56px;border-radius:12px;background:var(--yellow);color:var(--ink);font:700 17px Pretendard,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.cta:hover{background:#FFE060}
+.cta:active{background:var(--yellowP)}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<div class="bar"><a class="cta" id="cta" href="#">세상이의 소원 들어주기</a></div>
+
+<script>
+{
+  // ── 운영 설정: 구간별 상품 링크만 바꿔 넣으면 돼요 ──
+  const THANKS = '우리 가족은 그런 저를 알아봐주고, ';
+  const SEG = {
+    low:       { label:'저에너지',
+                 why:'저는 뭐든 천천히, 제 속도대로 하는데', thx:'한 번도 재촉하지 않거든요.',
+                 wish:'가족 곁에서 느긋하게 먹을',
+                 url:'https://a.knollo.store/LOW_TURKEYCHEW_RING' },
+    excite:    { label:'중·흥분 조절',
+                 why:'저는 신나면 말을 잘 안 들을 때가 있는데', thx:'기다려주거든요.',
+                 wish:'얌전히 앉아서 먹을',
+                 url:'https://a.knollo.store/MID_BAROTREAT_CHICKEN' },
+    energy:    { label:'중·에너지',
+                 why:'저는 실컷 놀고 와도 금방 또 놀자고 조르는데', thx:'늘 같이 신나해주거든요.',
+                 wish:'실컷 놀고 나서 먹을',
+                 url:'https://a.knollo.store/MID_ACTIVERUN_EASYTREAT' },
+    frustrate: { label:'중·좌절',
+                 why:'저는 마음대로 안 되면 금방 삐지는데', thx:'항상 토닥토닥 해주거든요.',
+                 wish:'삐진 거 풀리면 먹을',
+                 url:'https://a.knollo.store/MID_TURKEYCHEW_STICK' },
+    high:      { label:'고에너지',
+                 why:'가끔은 저도 저를 어쩔 수 없을 때가 있는데', thx:'끝까지 제 편이 되어주거든요.',
+                 wish:'좀 진정되면 먹을',
+                 url:'https://a.knollo.store/HIGH_HANWOOSTICK_S' }
+  };
+  const UTM = 'utm_source=lms&utm_medium=crm&utm_campaign=santa_letter';
+
+  // 받침 여부로 조사 고르기 (이에요/예요, 이/가)
+  const batchim = s => { const c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+  const iyeyo = s => s + (batchim(s) ? '이에요' : '예요');
+  const iga   = s => s + (batchim(s) ? '이' : '가');
+
+  const q = new URLSearchParams(location.search);
+  const clean = v => (v || '').replace(/[<>"'&]/g, '').trim().slice(0, 10);
+  const fromLink = q.has('n') || q.has('e');
+  let name = clean(q.get('n'));
+  let seg = SEG[q.get('e')] ? q.get('e') : 'low';
+  const coupon = /^\d{1,2}$/.test(q.get('c') || '') ? q.get('c') : '';
+
+  const $ = id => document.getElementById(id);
+  const set = (id, t) => { $(id).textContent = t; };
+  const title = t => { $('title').replaceChildren(t + ' 산타에게 쓴 편지를', document.createElement('br'), '몰래 가져왔어요'); };
+
+  function render(){
+    const s = SEG[seg];
+    const n = name;
+    if (n) {
+      title(iga(n));
+      set('hello', '안녕하세요, 저는 ' + iyeyo(n) + '!');
+      set('sign', n + ' 올림');
+      set('cta', n + '의 소원 들어주기');
+      set('giftLead', '산타 대신 ' + n + '의 소원을 들어주는 보호자님께');
+    } else {
+      title('우리 아이가');
+      set('hello', '안녕하세요, 산타 할아버지!');
+      set('sign', '산타를 기다리는 강아지 올림');
+      set('cta', '소원 들어주기');
+      set('giftLead', '산타 대신 우리 아이 소원을 들어주는 보호자님께');
+    }
+    set('why', '왜냐면요,\n' + s.why + '\n' + THANKS + s.thx);
+    set('wish3', s.wish + ' 간식도 조금만요!');
+    set('giftMain', coupon ? '첫 구매 ' + coupon + '% 쿠폰을 드려요' : '첫 구매 쿠폰을 드려요');
+    const sep = s.url.includes('?') ? '&' : '?';
+    $('cta').href = s.url + sep + UTM + '&utm_content=' + seg;
+  }
+
+  // 봉투 열기: 덮개가 열리고 → 편지지가 올라오고 → 버튼이 나타나요
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function open(){
+    const env = $('env');
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    env.setAttribute('aria-expanded', 'true');
+    const swap = () => {
+      // 제목이 지금 있는 자리를 기억해 두었다가, 배치가 바뀌어도 그 자리에 그대로 두기
+      const hero = document.querySelector('.hero'), head = document.querySelector('.head');
+      const keep = head.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+      $('stage').classList.add('done');
+      document.body.classList.add('opened');
+      hero.style.paddingTop = keep + 'px';
+      $('letter').focus({ preventScroll: true });
+      // 편지지 맨 윗부분이 화면 위쪽(32px 아래, 호랑가시나무까지 보이게)에 오도록 부드럽게 이동
+      requestAnimationFrame(() => {
+        const L = $('letter'), y = L.offsetParent.getBoundingClientRect().top + scrollY + L.offsetTop - 32;
+        scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    };
+    if (reduce) return swap();
+    setTimeout(() => {
+      $('stage').classList.add('fade');
+      setTimeout(swap, 250);
+    }, 500);
+  }
+  function close(){
+    $('env').classList.remove('open');
+    $('env').setAttribute('aria-expanded', 'false');
+    $('stage').classList.remove('done', 'fade');
+    document.querySelector('.hero').style.paddingTop = '';
+    document.body.classList.remove('opened');
+    scrollTo(0, 0);
+  }
+  $('env').addEventListener('click', open);
+
+  render();
+
+  // 전구와 눈송이
+  const cols = ['#D93A2F', '#FFD317', '#1E8F3E', '#F0863A'];
+  $('bulbs').innerHTML = Array.from({ length: 11 }, (_, i) => {
+    const x = 20 + i * 40, t = (x % 110) / 110, y = 8 + 40 * t * (1 - t);
+    return `<ellipse cx="${x}" cy="${y + 7}" rx="4.5" ry="6" fill="${cols[i % 4]}"/><rect x="${x - 2.5}" y="${y - 0.5}" width="5" height="3" rx="1" fill="#1E8F3E"/>`;
+  }).join('');
+  {
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    $('snow').innerHTML = Array.from({ length: 34 }, () => {
+      const size = 5 + rnd() * 6, dur = 6 + rnd() * 7, delay = -rnd() * dur;
+      return `<i style="left:${(rnd() * 100).toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;opacity:${(.75 + rnd() * .25).toFixed(2)};--dx:${((rnd() - .5) * 60).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s"></i>`;
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>
