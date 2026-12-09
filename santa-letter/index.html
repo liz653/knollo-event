@@ -210,8 +210,16 @@ h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacin
 
   const q = new URLSearchParams(location.search);
   const clean = v => (v || '').replace(/[<>"'&]/g, '').trim().slice(0, 10);
-  const fromLink = q.has('n') || q.has('e');
-  let name = clean(q.get('n'));
+  // d = 강아지 이름을 UTF-8 → base64url(패딩 없음)로 인코딩한 값. n(일반 텍스트)보다 우선
+  const decodeName = d => {
+    try {
+      const b = d.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b + '==='.slice((b.length + 3) % 4));
+      return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+    } catch (e) { return ''; }
+  };
+  const fromLink = q.has('n') || q.has('d') || q.has('e');
+  let name = clean(q.has('d') ? decodeName(q.get('d')) : q.get('n'));
   let seg = SEG[q.get('e')] ? q.get('e') : 'low';
   const coupon = /^\d{1,2}$/.test(q.get('c') || '') ? q.get('c') : '';
 
