@@ -25,7 +25,7 @@
 ## santa-letter 링크 규칙
 
 ```
-https://event.knollo.store/santa-letter/?e=low&d=7IS47IOB7J20&c=15
+https://event.knollo.store/santa-letter/?e=low&d=7IS47IOB7J20
 ```
 
 | 파라미터 | 필수 | 값 |
@@ -33,22 +33,22 @@ https://event.knollo.store/santa-letter/?e=low&d=7IS47IOB7J20&c=15
 | `e` | 권장 | 에너지 구간. `low`, `excite`, `energy`, `frustrate`, `high` 중 하나. 없거나 틀리면 `low` |
 | `d` | 선택 (권장) | 강아지 이름을 인코딩한 값. UTF-8 → base64url, 끝의 `=` 제거. 예: 세상이 → `7IS47IOB7J20`. `n`보다 우선 |
 | `n` | 선택 | 강아지 이름 그대로(최대 10자). `d`가 없을 때만 씀. 둘 다 없으면 "우리 아이"로 표시 |
-| `c` | 선택 | 쿠폰 할인율 숫자(예: 15). 없으면 % 없이 표시 |
 
 ### 에너지 구간 매핑
 
-| `e` | 성향평가 좌표 | 버튼 연결 상품 |
-| --- | --- | --- |
-| `low` | Z=1 | 터키츄 링 |
-| `excite` | Z=2, 순번 (n-1)%3 = 0 | 바로트릿 치킨 |
-| `energy` | Z=2, 순번 (n-1)%3 = 1 | 액티브런 이지트릿 |
-| `frustrate` | Z=2, 순번 (n-1)%3 = 2 | 터키츄 스틱 |
-| `high` | Z=3 | 한우스틱 S |
+| `e` | 성향평가 좌표 | 연계 상품 | 버튼 링크 |
+| --- | --- | --- | --- |
+| `low` | Z=1 | 터키츄 링 | https://a.knollo.store/santa-low |
+| `excite` | Z=2, 순번 (n-1)%3 = 0 | 이지트릿 | https://a.knollo.store/santa-excite |
+| `energy` | Z=2, 순번 (n-1)%3 = 1 | 산양유밀크 | https://a.knollo.store/santa-energy |
+| `frustrate` | Z=2, 순번 (n-1)%3 = 2 | 터키츄 링 | https://a.knollo.store/santa-frustrate |
+| `high` | Z=3 | 터키츄 링 | https://a.knollo.store/santa-high |
+
+쿠폰 안내는 고정 문구예요: 첫 구매 25% 쿠폰, 12월 13일(일)까지 사용.
 
 중에너지 순번 규칙은 결과 코드(예: `T112_01`)의 순번이 페르소나 문서의 행 순서와 같다는 가정이에요. 발송 전에 몇 개 대조해 확인해 주세요.
 
 ## 배포 전 할 일
 
-- `santa-letter/index.html`의 `SEG` 설정에서 상품 링크 5개(`url`)를 실제 링크로 교체
 - Pages 설정에서 사용자 지정 도메인 등록, HTTPS 켜기
 - 저장소가 공개이므로 회원 정보·내부 정보는 넣지 않기

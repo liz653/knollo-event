@@ -160,7 +160,7 @@ h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacin
 </style>
 <section class="gift" id="gift">
   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="15" width="30" height="21" rx="3" fill="#FFD317"/><rect x="3" y="10" width="34" height="8" rx="2" fill="#F0B214"/><rect x="18" y="10" width="4" height="26" fill="#D93A2F"/><path d="M20 10c-3-6-10-6-8-1 1 2 5 1 8 1zm0 0c3-6 10-6 8-1-1 2-5 1-8 1z" fill="#D93A2F"/></svg>
-  <p><span id="giftLead">산타 대신 세상이의 소원을 들어주는 보호자님께</span><b id="giftMain">첫 구매 쿠폰을 드려요</b><small>쿠폰은 첫 구매 시 자동으로 적용돼요.</small></p>
+  <p><span id="giftLead">산타 대신 세상이의 소원을 들어주는 보호자님께</span><b id="giftMain">첫 구매 25% 쿠폰을 넣어드렸어요</b><small>쿠폰은 12월 13일(일)까지 사용하실 수 있어요.</small></p>
 </section>
 
 </main>
@@ -183,25 +183,24 @@ h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacin
     low:       { label:'저에너지',
                  why:'저는 뭐든 천천히, 제 속도대로 하는데', thx:'한 번도 재촉하지 않거든요.',
                  wish:'가족 곁에서 느긋하게 먹을',
-                 url:'https://a.knollo.store/LOW_TURKEYCHEW_RING' },
+                 url:'https://a.knollo.store/santa-low' },
     excite:    { label:'중·흥분 조절',
                  why:'저는 신나면 말을 잘 안 들을 때가 있는데', thx:'기다려주거든요.',
                  wish:'얌전히 앉아서 먹을',
-                 url:'https://a.knollo.store/MID_BAROTREAT_CHICKEN' },
+                 url:'https://a.knollo.store/santa-excite' },
     energy:    { label:'중·에너지',
                  why:'저는 실컷 놀고 와도 금방 또 놀자고 조르는데', thx:'늘 같이 신나해주거든요.',
-                 wish:'실컷 놀고 나서 먹을',
-                 url:'https://a.knollo.store/MID_ACTIVERUN_EASYTREAT' },
+                 wish:'실컷 뛰어놀고 나서 마실',
+                 url:'https://a.knollo.store/santa-energy' },
     frustrate: { label:'중·좌절',
                  why:'저는 마음대로 안 되면 금방 삐지는데', thx:'항상 토닥토닥 해주거든요.',
                  wish:'삐진 거 풀리면 먹을',
-                 url:'https://a.knollo.store/MID_TURKEYCHEW_STICK' },
+                 url:'https://a.knollo.store/santa-frustrate' },
     high:      { label:'고에너지',
                  why:'가끔은 저도 저를 어쩔 수 없을 때가 있는데', thx:'끝까지 제 편이 되어주거든요.',
                  wish:'좀 진정되면 먹을',
-                 url:'https://a.knollo.store/HIGH_HANWOOSTICK_S' }
+                 url:'https://a.knollo.store/santa-high' }
   };
-  const UTM = 'utm_source=lms&utm_medium=crm&utm_campaign=santa-letter';
 
   // 받침 여부로 조사 고르기 (이에요/예요, 이/가)
   const batchim = s => { const c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
@@ -221,7 +220,6 @@ h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacin
   const fromLink = q.has('n') || q.has('d') || q.has('e');
   let name = clean(q.has('d') ? decodeName(q.get('d')) : q.get('n'));
   let seg = SEG[q.get('e')] ? q.get('e') : 'low';
-  const coupon = /^\d{1,2}$/.test(q.get('c') || '') ? q.get('c') : '';
 
   const $ = id => document.getElementById(id);
   const set = (id, t) => { $(id).textContent = t; };
@@ -241,13 +239,11 @@ h1{margin:12px 0 0;font-size:24px;line-height:1.35;font-weight:800;letter-spacin
       set('hello', '안녕하세요, 산타 할아버지!');
       set('sign', '산타를 기다리는 강아지 올림');
       set('cta', '소원 들어주기');
-      set('giftLead', '산타 대신 우리 아이 소원을 들어주는 보호자님께');
+      set('giftLead', '산타 대신 우리 아이의 소원을 들어주는 보호자님께');
     }
     set('why', '왜냐면요,\n' + s.why + '\n' + THANKS + s.thx);
     set('wish3', s.wish + ' 간식도 조금만요!');
-    set('giftMain', coupon ? '첫 구매 ' + coupon + '% 쿠폰을 드려요' : '첫 구매 쿠폰을 드려요');
-    const sep = s.url.includes('?') ? '&' : '?';
-    $('cta').href = s.url + sep + UTM + '&utm_content=' + seg;
+    $('cta').href = s.url;
   }
 
   // 봉투 열기: 덮개가 열리고 → 편지지가 올라오고 → 버튼이 나타나요
