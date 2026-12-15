@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성향별 연말 보내는 법</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE  겨울밤의 초대장, 놀로 디자인 시스템 위에서 (산타 편지와는 다른 세계)
+   IDEA   연말 놀이 티켓 북: 짙은 초록 겨울밤 표지 → 성향 카드 → 뜯어 쓰는 놀이 티켓 3장
+   PICTURE 표지에 매달린 오너먼트, 성향 카드의 에너지 오너먼트, 절취선 있는 티켓
+   COLOUR 겨울밤 초록 #17402F 표지, 흰 종이 #FFFFFF, 크림 바탕 #F6F2E9, happier yellow #FFD317 버튼, 빨강 #D93A2F 포인트
+   TYPE   Pretendard
+   LAYOUT 모바일 한 열 최대 480px, 표지는 화면 끝까지, 하단 고정 버튼 */
+:root{color-scheme:light;--night:#17402F;--night2:#1F5440;--bg:#F6F2E9;--paper:#fff;--ink:#1A2638;--sub:#5B6472;--mute:#8A919C;--yellow:#FFD317;--yellowP:#F0B214;--red:#D93A2F;--gold:#E8B53A}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.in{max-width:480px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+.cover{position:relative;background:radial-gradient(120% 80% at 50% 0%,var(--night2),var(--night) 70%);color:#fff;overflow:hidden;padding-bottom:104px}
+.cover .sky{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;display:flex;align-items:center;height:56px}
+.top img{display:block;width:80px;height:24px;filter:brightness(0) invert(1)}
+.hang{position:relative;display:flex;justify-content:flex-end;gap:14px;height:96px;margin-top:-8px;padding-right:8px}
+.hang svg{display:block;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.hang svg:nth-child(2){animation-delay:-1.3s}
+.hang svg:nth-child(3){animation-delay:-2.6s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.kicker{position:relative;margin:-40px 0 0;font-size:14px;font-weight:700;color:var(--gold)}
+.cover h1{position:relative;margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.cover .lead{position:relative;margin:12px 0 0;font-size:15px;color:rgba(255,255,255,.78)}
+</style>
+<header class="cover">
+  <svg class="sky" aria-hidden="true" id="sky"></svg>
+  <div class="in">
+    <div class="top"><img src="../assets/knollo-wordmark.png" alt="놀로" width="80" height="24"></div>
+    <div class="hang" aria-hidden="true">
+      <svg width="34" height="88" viewBox="0 0 34 88"><line x1="17" y1="0" x2="17" y2="52" stroke="#E8B53A" stroke-width="1.5"/><rect x="12" y="48" width="10" height="7" rx="2" fill="#E8B53A"/><circle cx="17" cy="70" r="16" fill="#D93A2F"/><path d="M5 66q12 6 24 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><circle cx="11" cy="64" r="3" fill="#fff" opacity=".45"/></svg>
+      <svg width="28" height="64" viewBox="0 0 28 64"><line x1="14" y1="0" x2="14" y2="30" stroke="#E8B53A" stroke-width="1.5"/><rect x="9.5" y="27" width="9" height="6" rx="2" fill="#E8B53A"/><circle cx="14" cy="47" r="13" fill="#FFD317"/><path d="M4 44l20 6" stroke="#F0B214" stroke-width="3"/><circle cx="9" cy="42" r="2.5" fill="#fff" opacity=".5"/></svg>
+      <svg width="30" height="78" viewBox="0 0 30 78"><line x1="15" y1="0" x2="15" y2="44" stroke="#E8B53A" stroke-width="1.5"/><rect x="10.5" y="41" width="9" height="6" rx="2" fill="#E8B53A"/><circle cx="15" cy="62" r="14" fill="#F6F2E9"/><g fill="#D93A2F"><ellipse cx="15" cy="65" rx="4.6" ry="4"/><circle cx="9.5" cy="59.5" r="2"/><circle cx="13" cy="55.5" r="2"/><circle cx="17" cy="55.5" r="2"/><circle cx="20.5" cy="59.5" r="2"/></g></svg>
+    </div>
+    <p class="kicker" id="badge">설채현 수의사가 알려주는 성향 맞춤 연말</p>
+    <h1 id="title">세상이에게 딱 맞는<br>연말 보내는 법</h1>
+  </div>
+</header>
+
+<style>
+.ptype{position:relative;margin-top:-48px;background:var(--paper);border-radius:20px;padding:22px 20px 20px;box-shadow:0 14px 32px rgba(23,64,47,.18)}
+.ptype-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{margin:0;font-size:13px;color:var(--sub)}
+.who{font-weight:600;color:var(--sub)}
+.who b{font-weight:700;color:var(--brown)}
+.etag{margin:2px 0 0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.gauge{display:flex;gap:6px;flex:none;padding-top:2px}
+.orn{width:22px;height:28px}
+.orn circle{fill:#E9E4D8}
+.orn rect{fill:#D8D1C0}
+.orn.on circle{fill:var(--red)}
+.orn.on rect{fill:var(--gold)}
+.rule{height:0;border-top:1.5px dashed #E4DDCC;margin:16px 0}
+.like{margin:0;font-size:17px;font-weight:800;line-height:1.45;color:var(--night)}
+.ptype.solve .like{color:var(--red)}
+.intro{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.65}
+</style>
+<div class="in">
+<section class="ptype" id="ptype">
+  <p class="who" id="who">세상이의 성향 · 천진난만 마이웨이</p>
+  <div class="ptype-top">
+    <div><p class="etag" id="etag">중에너지 타입</p></div>
+    <span class="gauge" id="gauge" aria-hidden="true">
+      <svg class="orn" viewBox="0 0 22 28"><rect x="7" y="0" width="8" height="5" rx="1.5"/><circle cx="11" cy="16" r="10"/></svg>
+      <svg class="orn" viewBox="0 0 22 28"><rect x="7" y="0" width="8" height="5" rx="1.5"/><circle cx="11" cy="16" r="10"/></svg>
+      <svg class="orn" viewBox="0 0 22 28"><rect x="7" y="0" width="8" height="5" rx="1.5"/><circle cx="11" cy="16" r="10"/></svg>
+    </span>
+  </div>
+  <div class="rule"></div>
+  <p class="like" id="like"></p>
+  <p class="intro" id="intro"></p>
+</section>
+
+<style>
+.sec-h{margin:36px 0 4px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sec-sub{margin:0 0 14px;font-size:14px;color:var(--sub)}
+.plays{display:grid;gap:14px}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 88px;background:var(--paper);border-radius:14px;text-decoration:none;color:inherit;box-shadow:0 2px 0 #E4DDCC;transition:transform .15s ease}
+.tk:active{transform:scale(.985)}
+.tk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tk::before,.tk::after{content:"";position:absolute;right:79px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.tk::before{top:-9px}
+.tk::after{bottom:-9px}
+.tk-main{padding:16px 16px 14px 18px;border-right:2px dashed #E4DDCC}
+.tk-no{font-size:12px;font-weight:700;color:var(--red)}
+.tk h3{margin:2px 0 0;font-size:17px;font-weight:800;line-height:1.35}
+.tk p{margin:4px 0 10px;font-size:14px;color:var(--sub);line-height:1.5}
+.tk-go{font-size:13px;font-weight:700;color:var(--night)}
+.tk-go::after{content:" →"}
+.tk-read .tk-no{color:var(--night)}
+.tk-read h3{margin-bottom:18px}
+.tk-bonus{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#8A5A12;background:#FFF8D5;border:1px solid #FFE38A;border-radius:10px;padding:1px 8px;vertical-align:1px}
+.tk-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--c);border-radius:0 14px 14px 0}
+.tk-stub b{font-size:13px;color:var(--ink);white-space:nowrap}
+.note{margin:18px 4px 0;font-size:13px;color:var(--mute);line-height:1.5}
+</style>
+<h2 class="sec-h" id="secH">이번 연말, 이렇게 함께해요</h2>
+<p class="sec-sub">티켓을 누르면 놀로 앱에서 바로 볼 수 있어요.</p>
+<div class="plays" id="plays"></div>
+<div style="height:calc(112px + env(safe-area-inset-bottom,0px))"></div>
+</div>
+
+<style>
+.bar{position:fixed;z-index:10;left:0;right:0;bottom:0;background:linear-gradient(rgba(246,242,233,0),var(--bg) 28%);padding:24px max(20px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px))}
+.cta{display:flex;align-items:center;justify-content:center;max-width:440px;margin:0 auto;height:56px;border-radius:12px;background:var(--yellow);color:var(--ink);font:700 17px Pretendard,sans-serif;text-decoration:none}
+.cta:active{background:var(--yellowP)}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<div class="bar"><a class="cta" id="cta" href="#">플레이에서 더 많은 놀이 보기</a></div>
+
+<script>
+{
+  // ── 운영 설정 ──
+  const PLAY_HOME = 'https://www.knollo.store/play';      // 플레이 목록 딥링크
+  // 놀이 카드: 아이콘 키, 제목, 걸리는 시간, 플레이 딥링크, 톤별 한 줄 설명
+  const ICON = {
+    cup:   '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 14h10l-2 20H8z" fill="#fff" stroke="#1A2638" stroke-width="2"/><path d="M17 14h10l-2 20h-6z" fill="#FFD317" stroke="#1A2638" stroke-width="2"/><path d="M28 14h10l-2 20h-6z" fill="#fff" stroke="#1A2638" stroke-width="2"/><circle cx="22" cy="38" r="3" fill="#F0863A"/></svg>',
+    pillow:'<svg width="44" height="44" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="16" rx="8" fill="#fff" stroke="#1A2638" stroke-width="2"/><circle cx="16" cy="18" r="7" fill="#F0863A"/><path d="M11 13l2 4M19 12l-1 4" stroke="#F0863A" stroke-width="3" stroke-linecap="round"/><path d="M13 19h1M18 19h1" stroke="#1A2638" stroke-width="2" stroke-linecap="round"/><path d="M30 10l2-2M34 12l3-1" stroke="#1A2638" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    name:  '<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="10" cy="14" r="3" fill="#F0863A"/><circle cx="16" cy="20" r="3" fill="#F0863A"/><circle cx="22" cy="26" r="3" fill="#F0863A"/><circle cx="28" cy="20" r="3" fill="#F0863A"/><circle cx="34" cy="14" r="3" fill="#F0863A"/><path d="M8 34h28" stroke="#F0B214" stroke-width="3" stroke-linecap="round"/></svg>',
+    towel: '<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="#fff" stroke="#1A2638" stroke-width="2"/><path d="M22 22m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M22 22m-4 0a4 4 0 1 0 8 0" fill="none" stroke="#5AA9E6" stroke-width="2"/><circle cx="22" cy="22" r="2.4" fill="#F0863A"/></svg>',
+    room:  '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 20L22 9l14 11v16H8z" fill="#FFD317" stroke="#1A2638" stroke-width="2" stroke-linejoin="round"/><path d="M16 36v-8a6 6 0 0 1 12 0v8z" fill="#1A2638"/><circle cx="22" cy="31" r="3" fill="#F0863A"/></svg>',
+    family:'<svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 36s-14-8-14-17a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17z" fill="#D93A2F"/><circle cx="22" cy="22" r="5" fill="#F0863A"/><path d="M18 18l1 3M26 18l-1 3" stroke="#F0863A" stroke-width="3" stroke-linecap="round"/></svg>',
+    read:  '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 12c6-2 11-1 16 2v22c-5-3-10-4-16-2z" fill="#fff" stroke="#17402F" stroke-width="2"/><path d="M38 12c-6-2-11-1-16 2v22c5-3 10-4 16-2z" fill="#FFD317" stroke="#17402F" stroke-width="2"/><path d="M27 20h6M27 25h6" stroke="#17402F" stroke-width="1.6"/><circle cx="14" cy="22" r="3" fill="#D93A2F"/></svg>'
+  };
+  const BG = { read:'#EEF4EF', cup:'#FFF8D5', pillow:'#F2F8FF', name:'#FFF6EB', towel:'#EEF6FC', room:'#FFF8D5', family:'#FFF4F4' };
+  // 사진 챌린지는 go·min이 달라요
+  const PHOTO = { go:'사진 남기러 가기', min:'사진' };
+  const PLAY = {
+    cup:    { t:'꺼내 먹어요 컵 속에 간식', min:'1분', url:'https://www.knollo.store/play/challenge/6ZK7dTkzjYxW' },
+    pillow: { t:'뺏긴 베개 챌린지', ...PHOTO, url:'https://www.knollo.store/play/challenge/XXtfl0kDxz87' },
+    name:   { t:'트릿으로 이름 쓰기', min:'1분', url:'https://www.knollo.store/play/challenge/qwbyyDrvnzo2' },
+    family: { t:'사랑하는 우리가족 올해도 화이팅', ...PHOTO, url:'https://www.knollo.store/play/challenge/qOT9Rfs2eGNk' },
+    towel:  { t:'돌돌 말아요 수건 김밥', min:'1분', url:'https://www.knollo.store/play/challenge/PfiYsJRHgwXw' },
+    room:   { t:'엄마아빠 나도 내 방이 필요해요', ...PHOTO, url:'https://www.knollo.store/play/challenge/FxHyzxE716Yq' },
+    read:   { t:'반려동물도 계절에 따라 기분이 변할까요?', min:'1분', url:'https://www.knollo.store/play/challenge/quiz/card/KwBm60Icqiun', kicker:'겨울 읽을거리', go:'우리 아이 마음 알아보기' }
+  };
+  const SEG = {
+    high: { label:'고에너지 타입', gauge:3,
+      understand:{ like:'에너지는 실컷 쓰고, 마음은 푹 쉬는 연말이 좋아',
+        intro:'한 번 흥분하면 스스로 멈추기 어려운 아이예요. 신나서든 긴장해서든 말이에요. 그래서 에너지를 실컷 쓰고 나면, 차분히 쉬어가는 시간도 꼭 필요해요.',
+        plays:[['towel','에너지를 쓰면서 집중력도 길러요'],['room','우리 아이 아지트를 자랑해봐요'],['read']] },
+      solve:{ like:'연말 자극에 흥분이 커지기 쉬워요',
+        intro:'손님, 파티, 낯선 소리가 많은 연말엔 흥분이 쉽게 커져요. 미리 에너지를 충분히 쓰고, 쉬어갈 틈을 만들어주세요.',
+        plays:[['towel','간식 찾기에 몰두하며 흥분을 가라앉혀요'],['room','언제든 숨을 수 있는 아이만의 공간을 만들어주세요'],['read']] } },
+    mid: { label:'중에너지 타입', gauge:2,
+      understand:{ like:'신나는 일도, 가족 곁도 좋아',
+        intro:'신나는 일 앞에서 꼬리부터 바빠지는 아이예요. 가끔 흥분을 다스리기 어렵거나 마음대로 안 되면 속상해하지만, 가족이 기다려주면 금세 제자리로 돌아와요.',
+        plays:[['name','이름 따라 놓인 간식을 하나씩, 작은 성취를 쌓아요'],['family','올해 마지막 가족사진을 남겨봐요'],['read']] },
+      solve:{ like:'신나면 말을 잘 안 들을 수 있어요',
+        intro:'자극이 많은 연말엔 흥분 조절이 더 어려워져요. 짧은 놀이로 자주 집중하게 하고, 차분할 때 많이 칭찬해주세요.',
+        plays:[['name','집중력과 참을성을 길러봐요'],['family','가족과 차분히 함께하는 순간을 늘려주세요'],['read']] } },
+    low: { label:'저에너지 타입', gauge:1,
+      understand:{ like:'조용하고 느긋한 연말이 좋아',
+        intro:'뭐든 천천히, 자기 속도대로 하는 아이예요. 북적이는 연말에도 재촉하지 않고 기다려주면, 자기만의 방식으로 연말을 즐겨요.',
+        plays:[['cup','느긋하게, 자기 속도로 간식을 즐기게 해줘요'],['pillow','제일 편한 자리를 아는 우리 아이 모습을 남겨봐요'],['read']] },
+      solve:{ like:'북적이는 연말, 우리 아이만의 쉼이 필요해요',
+        intro:'조용히 쉬는 걸 좋아하는 아이에게 연말의 소음과 손님은 부담이 될 수 있어요. 혼자 몰두할 수 있는 조용한 시간을 지켜주세요.',
+        plays:[['cup','북적이는 날, 조용히 몰두할 거리를 줘요'],['pillow','제일 편한 자리에서 푹 쉬게 해주세요'],['read']] } }
+  };
+  const TONE = {
+    understand:{ label:'성향이해형 (B)', title:n=>[n+'에게 딱 맞는','연말 보내는 법'], badge:'설채현 수의사가 알려주는 성향 맞춤 연말', secH:'이번 연말, 이렇게 함께해요' },
+    solve:     { label:'문제해결형 (A)', title:n=>[n+'의 연말,','이것만 챙겨주세요'], badge:'설채현 수의사가 알려주는 연말 대비법', secH:'연말엔 이렇게 대비해요' }
+  };
+
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const clean = v => (v || '').replace(/[<>"'&]/g, '').trim().slice(0, 10);
+  const decodeName = d => { try { const b = d.replace(/-/g,'+').replace(/_/g,'/'); const bin = atob(b + '==='.slice((b.length + 3) % 4)); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); } catch (e) { return ''; } };
+  let name = clean(q.has('d') ? decodeName(q.get('d')) : q.get('n'));
+  // 성향평가코드(예: T112_01 또는 112)로 성향명과 에너지 구간을 정해요. 코드가 없으면 e 값을 씀
+  const PERSONA = {"111": "견생 2회차 선비", "112": "천진난만 마이웨이", "113": "해맑은 폭주기관차", "121": "다정한 소심이", "122": "다정한 금쪽이", "123": "열정 가득 울보", "131": "유리심장 껌딱지", "132": "SOS 치는 순둥이", "133": "통제 불능의 SOS", "211": "느긋한 마이웨이", "212": "신중한 파티독", "213": "간 보는 불도저", "221": "섬세한 내향견", "222": "조심스러운 기대주", "223": "눈치보는 시한폭탄", "231": "껍질 속 쫄보", "232": "비상 걸린 신중이", "233": "방향 잃은 토네이도", "311": "깐깐한 개인주의자", "312": "철벽 치는 에너자이저", "313": "거친 야생마", "321": "안전제일 철벽왕", "322": "센척하는 유리심장", "323": "가시 돋친 시한폭탄", "331": "겁 많은 고슴도치", "332": "코너에 몰린 고슴도치", "333": "패닉에 빠진 야수"};
+  const code = (q.get('c') || '').replace(/^T/i, '').slice(0, 3);
+  let persona = PERSONA[code] || '';
+  const fromCode = { '1':'low', '2':'mid', '3':'high' }[code[2]];
+  let seg = fromCode || (SEG[q.get('e')] ? q.get('e') : 'mid');
+  let tone = q.get('t') === 'solve' ? 'solve' : 'understand';
+
+  function render(){
+    const S = SEG[seg], T = TONE[tone], C = S[tone], n = name || '우리 아이';
+    const [l1, l2] = T.title(n);
+    $('title').replaceChildren(l1, document.createElement('br'), l2);
+    $('badge').textContent = T.badge;
+    $('etag').textContent = S.label;
+    $('gauge').querySelectorAll('.orn').forEach((g, i) => g.classList.toggle('on', i < S.gauge));
+    $('ptype').classList.toggle('solve', tone === 'solve');
+    const pn = persona || '';
+    const b = document.createElement('b'); b.textContent = pn;
+    $('who').replaceChildren(n + '의 성향' + (pn ? ' · ' : ''), ...(pn ? [b] : []));
+    $('who').hidden = false;
+    $('like').textContent = C.like;
+    $('intro').textContent = C.intro;
+    $('secH').textContent = T.secH;
+    let no = 0;
+    $('plays').innerHTML = C.plays.map(([k, why]) => {
+      const p = PLAY[k], label = p.kicker || ('놀이 티켓 ' + (++no));
+      const bonus = p.bonus ? `<span class="tk-bonus">${p.bonus}</span>` : '';
+      return `<a class="tk${p.kicker ? ' tk-read' : ''}" href="${p.url}"><span class="tk-main"><span class="tk-no">${label}</span><h3>${p.t}</h3>${p.kicker ? '' : `<p>${why}</p>`}<span class="tk-go">${p.go || '플레이에서 방법 보기'}</span>${bonus}</span><span class="tk-stub" style="--c:${BG[k]}">${ICON[k]}<b>${p.min}</b></span></a>`;
+    }).join('');
+    $('cta').href = PLAY_HOME;
+    document.querySelectorAll('#segChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === seg));
+    document.querySelectorAll('#toneChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === tone));
+  }
+
+  // 겨울밤 별
+  { let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    $('sky').innerHTML = Array.from({ length: 40 }, () => `<circle cx="${(r() * 100).toFixed(1)}%" cy="${(r() * 100).toFixed(1)}%" r="${(0.6 + r() * 1.4).toFixed(1)}" fill="#fff" opacity="${(.25 + r() * .5).toFixed(2)}"/>`).join(''); }
+
+  render();
+}
+</script>
+</body>
+</html>
+
