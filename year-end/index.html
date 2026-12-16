@@ -126,6 +126,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
   const PLAY_HOME = 'https://www.knollo.store/play';      // 플레이 목록 딥링크
   // 놀이 카드: 아이콘 키, 제목, 걸리는 시간, 플레이 딥링크, 톤별 한 줄 설명
   const ICON = {
+    santa: '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M9 30C11 16 20 9 30 11c3 1 5 4 6 8l-4 1c-1-2-2-3-4-3-5 0-9 5-11 13z" fill="#D93A2F"/><rect x="7" y="28" width="26" height="7" rx="3.5" fill="#fff" stroke="#1A2638" stroke-width="1.5"/><circle cx="36" cy="22" r="4" fill="#fff" stroke="#1A2638" stroke-width="1.5"/></svg>',
     cup:   '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 14h10l-2 20H8z" fill="#fff" stroke="#1A2638" stroke-width="2"/><path d="M17 14h10l-2 20h-6z" fill="#FFD317" stroke="#1A2638" stroke-width="2"/><path d="M28 14h10l-2 20h-6z" fill="#fff" stroke="#1A2638" stroke-width="2"/><circle cx="22" cy="38" r="3" fill="#F0863A"/></svg>',
     pillow:'<svg width="44" height="44" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="16" rx="8" fill="#fff" stroke="#1A2638" stroke-width="2"/><circle cx="16" cy="18" r="7" fill="#F0863A"/><path d="M11 13l2 4M19 12l-1 4" stroke="#F0863A" stroke-width="3" stroke-linecap="round"/><path d="M13 19h1M18 19h1" stroke="#1A2638" stroke-width="2" stroke-linecap="round"/><path d="M30 10l2-2M34 12l3-1" stroke="#1A2638" stroke-width="1.6" stroke-linecap="round"/></svg>',
     name:  '<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="10" cy="14" r="3" fill="#F0863A"/><circle cx="16" cy="20" r="3" fill="#F0863A"/><circle cx="22" cy="26" r="3" fill="#F0863A"/><circle cx="28" cy="20" r="3" fill="#F0863A"/><circle cx="34" cy="14" r="3" fill="#F0863A"/><path d="M8 34h28" stroke="#F0B214" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -134,7 +135,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     family:'<svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 36s-14-8-14-17a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17z" fill="#D93A2F"/><circle cx="22" cy="22" r="5" fill="#F0863A"/><path d="M18 18l1 3M26 18l-1 3" stroke="#F0863A" stroke-width="3" stroke-linecap="round"/></svg>',
     read:  '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 12c6-2 11-1 16 2v22c-5-3-10-4-16-2z" fill="#fff" stroke="#17402F" stroke-width="2"/><path d="M38 12c-6-2-11-1-16 2v22c5-3 10-4 16-2z" fill="#FFD317" stroke="#17402F" stroke-width="2"/><path d="M27 20h6M27 25h6" stroke="#17402F" stroke-width="1.6"/><circle cx="14" cy="22" r="3" fill="#D93A2F"/></svg>'
   };
-  const BG = { read:'#EEF4EF', cup:'#FFF8D5', pillow:'#F2F8FF', name:'#FFF6EB', towel:'#EEF6FC', room:'#FFF8D5', family:'#FFF4F4' };
+  const BG = { santa:'#FFF4F4', read:'#EEF4EF', cup:'#FFF8D5', pillow:'#F2F8FF', name:'#FFF6EB', towel:'#EEF6FC', room:'#FFF8D5', family:'#FFF4F4' };
   // 사진 챌린지는 go·min이 달라요
   const PHOTO = { go:'사진 남기러 가기', min:'사진' };
   const PLAY = {
@@ -144,21 +145,22 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     family: { t:'사랑하는 우리가족 올해도 화이팅', ...PHOTO, url:'https://www.knollo.store/play/challenge/qOT9Rfs2eGNk' },
     towel:  { t:'돌돌 말아요 수건 김밥', min:'1분', url:'https://www.knollo.store/play/challenge/PfiYsJRHgwXw' },
     room:   { t:'엄마아빠 나도 내 방이 필요해요', ...PHOTO, url:'https://www.knollo.store/play/challenge/FxHyzxE716Yq' },
+    santa:  { t:'귀여운 산타로 변신! 내가 바로 크리스마스개', ...PHOTO, url:'https://www.knollo.store/play/challenge/LpeoE3wdM6Dn' },
     read:   { t:'반려동물도 계절에 따라 기분이 변할까요?', min:'1분', url:'https://www.knollo.store/play/challenge/quiz/card/KwBm60Icqiun', kicker:'겨울 읽을거리', go:'우리 아이 마음 알아보기' }
   };
   const SEG = {
     high: { label:'고에너지 타입', gauge:3,
       understand:{ like:'실컷 놀고, 내 자리에서 푹 쉬는 게 좋아',
         intro:'겨울엔 산책만으로 에너지를 다 쓰기 어려워요. 실내에서 코를 쓰는 놀이로 에너지를 풀고, 마음 놓고 쉴 수 있는 자기만의 공간을 만들어주세요.',
-        plays:[['towel','에너지를 쓰면서 집중력도 길러요'],['room','우리 아이 아지트를 자랑해봐요'],['read']] } },
+        plays:[['towel','에너지를 쓰면서 집중력도 길러요'],['santa','크리스마스 옷 입고 산타로 변신! 옷이 어색하면 리본 하나로도 충분해요'],['read']] } },
     mid: { label:'중에너지 타입', gauge:2,
       understand:{ like:'가족이랑 같이 하는 건 뭐든 좋아',
         intro:'추워서 바깥 활동이 줄면, 남는 에너지가 집 안에서 장난으로 터지기 쉬워요. 하루 몇 분이라도 가족과 함께하는 놀이로 채워주면, 북적이는 연말도 더 즐겁게 보낼 수 있어요.',
-        plays:[['name','이름 따라 놓인 간식을 하나씩, 작은 성취를 쌓아요'],['family','올해 마지막 가족사진을 남겨봐요'],['read']] } },
+        plays:[['name','이름 따라 놓인 간식을 하나씩, 작은 성취를 쌓아요'],['santa','크리스마스 옷 입고 산타로 변신! 옷이 어색하면 리본 하나로도 충분해요'],['read']] } },
     low: { label:'저에너지 타입', gauge:1,
       understand:{ like:'조용하고 느긋한 연말이 좋아',
         intro:'이번 겨울엔 시끌벅적한 이벤트보다, 조용히 간식을 찾아 먹는 소소한 재미와 따뜻한 자리에서의 긴 낮잠을 선물해주세요.',
-        plays:[['cup','하나씩 꺼내 먹는 재미를 알려줘요'],['pillow','제일 편한 자리를 아는 우리 아이 모습을 남겨봐요'],['read']] } }
+        plays:[['cup','하나씩 꺼내 먹는 재미를 알려줘요'],['santa','크리스마스 옷 입고 산타로 변신! 옷이 어색하면 리본 하나로도 충분해요'],['read']] } }
   };
   const TONE = {
     understand:{ label:'성향이해형 (B)', title:n=>[n+'에게 딱 맞는','연말 보내는 법'], badge:'설채현 수의사가 알려주는 성향 맞춤 연말', secH:'이번 연말, 이렇게 함께해요' }
