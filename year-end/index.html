@@ -66,7 +66,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
 .orn.on rect{fill:var(--gold)}
 .rule{height:0;border-top:1.5px dashed #E4DDCC;margin:16px 0}
 .like{margin:0;font-size:17px;font-weight:800;line-height:1.45;color:var(--night)}
-.ptype.solve .like{color:var(--red)}
 .intro{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.65}
 </style>
 <div class="in">
@@ -151,28 +150,18 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     high: { label:'고에너지 타입', gauge:3,
       understand:{ like:'에너지는 실컷 쓰고, 마음은 푹 쉬는 연말이 좋아',
         intro:'한 번 흥분하면 스스로 멈추기 어려운 아이예요. 신나서든 긴장해서든 말이에요. 그래서 에너지를 실컷 쓰고 나면, 차분히 쉬어가는 시간도 꼭 필요해요.',
-        plays:[['towel','에너지를 쓰면서 집중력도 길러요'],['room','우리 아이 아지트를 자랑해봐요'],['read']] },
-      solve:{ like:'연말 자극에 흥분이 커지기 쉬워요',
-        intro:'손님, 파티, 낯선 소리가 많은 연말엔 흥분이 쉽게 커져요. 미리 에너지를 충분히 쓰고, 쉬어갈 틈을 만들어주세요.',
-        plays:[['towel','간식 찾기에 몰두하며 흥분을 가라앉혀요'],['room','언제든 숨을 수 있는 아이만의 공간을 만들어주세요'],['read']] } },
+        plays:[['towel','에너지를 쓰면서 집중력도 길러요'],['room','우리 아이 아지트를 자랑해봐요'],['read']] } },
     mid: { label:'중에너지 타입', gauge:2,
       understand:{ like:'신나는 일도, 가족 곁도 좋아',
         intro:'신나는 일 앞에서 꼬리부터 바빠지는 아이예요. 가끔 흥분을 다스리기 어렵거나 마음대로 안 되면 속상해하지만, 가족이 기다려주면 금세 제자리로 돌아와요.',
-        plays:[['name','이름 따라 놓인 간식을 하나씩, 작은 성취를 쌓아요'],['family','올해 마지막 가족사진을 남겨봐요'],['read']] },
-      solve:{ like:'신나면 말을 잘 안 들을 수 있어요',
-        intro:'자극이 많은 연말엔 흥분 조절이 더 어려워져요. 짧은 놀이로 자주 집중하게 하고, 차분할 때 많이 칭찬해주세요.',
-        plays:[['name','집중력과 참을성을 길러봐요'],['family','가족과 차분히 함께하는 순간을 늘려주세요'],['read']] } },
+        plays:[['name','이름 따라 놓인 간식을 하나씩, 작은 성취를 쌓아요'],['family','올해 마지막 가족사진을 남겨봐요'],['read']] } },
     low: { label:'저에너지 타입', gauge:1,
       understand:{ like:'조용하고 느긋한 연말이 좋아',
         intro:'뭐든 천천히, 자기 속도대로 하는 아이예요. 북적이는 연말에도 재촉하지 않고 기다려주면, 자기만의 방식으로 연말을 즐겨요.',
-        plays:[['cup','느긋하게, 자기 속도로 간식을 즐기게 해줘요'],['pillow','제일 편한 자리를 아는 우리 아이 모습을 남겨봐요'],['read']] },
-      solve:{ like:'북적이는 연말, 우리 아이만의 쉼이 필요해요',
-        intro:'조용히 쉬는 걸 좋아하는 아이에게 연말의 소음과 손님은 부담이 될 수 있어요. 혼자 몰두할 수 있는 조용한 시간을 지켜주세요.',
-        plays:[['cup','북적이는 날, 조용히 몰두할 거리를 줘요'],['pillow','제일 편한 자리에서 푹 쉬게 해주세요'],['read']] } }
+        plays:[['cup','느긋하게, 자기 속도로 간식을 즐기게 해줘요'],['pillow','제일 편한 자리를 아는 우리 아이 모습을 남겨봐요'],['read']] } }
   };
   const TONE = {
-    understand:{ label:'성향이해형 (B)', title:n=>[n+'에게 딱 맞는','연말 보내는 법'], badge:'설채현 수의사가 알려주는 성향 맞춤 연말', secH:'이번 연말, 이렇게 함께해요' },
-    solve:     { label:'문제해결형 (A)', title:n=>[n+'의 연말,','이것만 챙겨주세요'], badge:'설채현 수의사가 알려주는 연말 대비법', secH:'연말엔 이렇게 대비해요' }
+    understand:{ label:'성향이해형 (B)', title:n=>[n+'에게 딱 맞는','연말 보내는 법'], badge:'설채현 수의사가 알려주는 성향 맞춤 연말', secH:'이번 연말, 이렇게 함께해요' }
   };
 
   const $ = id => document.getElementById(id);
@@ -186,7 +175,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
   let persona = PERSONA[code] || '';
   const fromCode = { '1':'low', '2':'mid', '3':'high' }[code[2]];
   let seg = fromCode || (SEG[q.get('e')] ? q.get('e') : 'mid');
-  let tone = q.get('t') === 'solve' ? 'solve' : 'understand';
+  const tone = 'understand';
 
   function render(){
     const S = SEG[seg], T = TONE[tone], C = S[tone], n = name || '우리 아이';
@@ -195,7 +184,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     $('badge').textContent = T.badge;
     $('etag').textContent = S.label;
     $('gauge').querySelectorAll('.orn').forEach((g, i) => g.classList.toggle('on', i < S.gauge));
-    $('ptype').classList.toggle('solve', tone === 'solve');
     const pn = persona || '';
     const b = document.createElement('b'); b.textContent = pn;
     $('who').replaceChildren(n + '의 성향' + (pn ? ' · ' : ''), ...(pn ? [b] : []));
@@ -211,7 +199,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     }).join('');
     $('cta').href = PLAY_HOME;
     document.querySelectorAll('#segChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === seg));
-    document.querySelectorAll('#toneChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === tone));
   }
 
   // 겨울밤 별

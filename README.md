@@ -53,14 +53,13 @@ https://event.knollo.store/santa-letter/?e=low&d=7IS47IOB7J20
 연말 성향별 놀이 랜딩이에요. 상품 요소 없이 플레이 챌린지로만 연결해요.
 
 ```
-https://event.knollo.store/year-end/?c=T112_01&t=solve&d=7IS47IOB7J20
+https://event.knollo.store/year-end/?c=T112_01&d=7IS47IOB7J20
 ```
 
 | 파라미터 | 필수 | 값 |
 | --- | --- | --- |
 | `c` | 권장 | 성향평가코드(예: `T112_01`, `112`). 앞 세 자리로 성향명과 에너지 구간을 정해요(세 번째 자리 1=저, 2=중, 3=고) |
 | `e` | 선택 | `c`가 없을 때만 씀. `low`, `mid`, `high`. 둘 다 없으면 `mid` |
-| `t` | 선택 | A/B 메시지. `solve`면 문제해결형(A), 없거나 다른 값이면 성향이해형(B) |
 | `d` / `n` | 선택 | 강아지 이름. santa-letter와 같은 규칙 |
 
 ### 구간별 카드
