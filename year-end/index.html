@@ -148,6 +148,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     santa:  { t:'귀여운 산타로 변신!', ...PHOTO, url:'https://www.knollo.store/play/challenge/LpeoE3wdM6Dn' },
     read:   { t:'반려동물도 계절에 따라 기분이 변할까요?', min:'1분', url:'https://www.knollo.store/play/challenge/quiz/card/KwBm60Icqiun', kicker:'겨울 읽을거리', go:'우리 아이 마음 알아보기' }
   };
+  // 카드별 에어브릿지 링크 (구간별 놀이 티켓 1, 놀이 티켓 2, 겨울 읽을거리 순서)
+  const LINKS = {
+    low:  ['https://a.knollo.store/vsgmdae', 'https://a.knollo.store/g8yrowf', 'https://a.knollo.store/5c9wtr3'],
+    mid:  ['https://a.knollo.store/ye6yiso', 'https://a.knollo.store/q87ga7g', 'https://a.knollo.store/mwwotjp'],
+    high: ['https://a.knollo.store/ifadku3', 'https://a.knollo.store/8cdby8i', 'https://a.knollo.store/1lu85b1']
+  };
   const SEG = {
     high: { label:'고에너지 타입', gauge:3,
       understand:{ like:'실컷 놀고, 내 자리에서 푹 쉬는 게 좋아',
@@ -194,10 +200,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-syste
     $('intro').textContent = C.intro;
     $('secH').textContent = T.secH;
     let no = 0;
-    $('plays').innerHTML = C.plays.map(([k, why]) => {
+    $('plays').innerHTML = C.plays.map(([k, why], i) => {
       const p = PLAY[k], label = p.kicker || ('놀이 티켓 ' + (++no));
       const bonus = p.bonus ? `<span class="tk-bonus">${p.bonus}</span>` : '';
-      return `<a class="tk${p.kicker ? ' tk-read' : ''}" href="${p.url}"><span class="tk-main"><span class="tk-no">${label}</span><h3>${p.t}</h3>${p.kicker ? '' : `<p>${why}</p>`}<span class="tk-go">${p.go || '플레이에서 방법 보기'}</span>${bonus}</span><span class="tk-stub" style="--c:${BG[k]}">${ICON[k]}</span></a>`;
+      return `<a class="tk${p.kicker ? ' tk-read' : ''}" href="${LINKS[seg][i] || p.url}"><span class="tk-main"><span class="tk-no">${label}</span><h3>${p.t}</h3>${p.kicker ? '' : `<p>${why}</p>`}<span class="tk-go">${p.go || '플레이에서 방법 보기'}</span>${bonus}</span><span class="tk-stub" style="--c:${BG[k]}">${ICON[k]}</span></a>`;
     }).join('');
     $('cta').href = PLAY_HOME;
     document.querySelectorAll('#segChips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === seg));

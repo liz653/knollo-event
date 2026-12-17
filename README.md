@@ -70,6 +70,14 @@ https://event.knollo.store/year-end/?c=T112_01&d=7IS47IOB7J20
 | 중 | 트릿으로 이름 쓰기 | 귀여운 산타로 변신! | 겨울 읽을거리 |
 | 고 | 돌돌 말아요 수건 김밥 | 귀여운 산타로 변신! | 겨울 읽을거리 |
 
+### 카드별 에어브릿지 링크
+
+| 구간 | 놀이 티켓 1 | 놀이 티켓 2 | 겨울 읽을거리 |
+| --- | --- | --- | --- |
+| 저 | https://a.knollo.store/vsgmdae | https://a.knollo.store/g8yrowf | https://a.knollo.store/5c9wtr3 |
+| 중 | https://a.knollo.store/ye6yiso | https://a.knollo.store/q87ga7g | https://a.knollo.store/mwwotjp |
+| 고 | https://a.knollo.store/ifadku3 | https://a.knollo.store/8cdby8i | https://a.knollo.store/1lu85b1 |
+
 ## 배포 전 할 일
 
 - Pages 설정에서 사용자 지정 도메인 등록, HTTPS 켜기
